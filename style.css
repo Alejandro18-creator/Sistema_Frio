@@ -436,3 +436,80 @@ input {
   outline: 2px solid var(--azul-oscuro);
   outline-offset: 2px;
 }
+/* =====================================
+   DISEÑO RESPONSIVE PARA CELULARES
+===================================== */
+
+@media (max-width: 700px) {
+
+  /* Estructura principal */
+  .estructura-principal {
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+  }
+
+  /* Menú lateral */
+  .barra-lateral {
+    width: 100%;
+    min-height: auto;
+    flex-shrink: 1;
+    border-right: none;
+    border-bottom: 5px solid var(--azul-oscuro);
+  }
+
+  /* Encabezado */
+  .barra-lateral .encabezado {
+    padding: 18px 12px;
+  }
+
+  .barra-lateral .encabezado h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+  }
+
+  .barra-lateral .encabezado p {
+    font-size: 12px;
+  }
+
+  /* Navegación */
+  .menu {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  .menu button,
+  .menu a,
+  .grupo-menu summary {
+    padding: 13px;
+    font-size: 14px;
+  }
+
+  /* Contenido principal */
+  .contenido-principal {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+  }
+
+  .contenedor {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+    border-radius: 10px;
+  }
+
+  /* Calendario */
+  .calendario-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fondo */
+  body {
+    background-attachment: scroll;
+  }
+
+}
