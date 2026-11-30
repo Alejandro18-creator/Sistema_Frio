@@ -33,12 +33,11 @@
           <details class="grupo-menu" open>
             <summary class="opcion-activa">Control de Trabajos</summary>
             <div class="submenu-clientes">
-              <button id="btnCotizaciones" type="button">
+              <button id="btnNuevaCotizacion" type="button">
                 Nuevas cotizaciones
               </button>
-              <button id="btnNuevaCotizacion" type="button">
-                Cotizaciones
-              </button>
+
+              <button id="btnCotizaciones" type="button">Cotizaciones</button>
             </div>
           </details>
 
@@ -89,10 +88,22 @@
 
               <h3>Otros costos</h3>
               <label for="costoTraslado">Costo de traslado ($)</label>
-              <input type="number" id="costoTraslado" min="0" value="0" />
+              <input
+                type="text"
+                id="costoTraslado"
+                inputmode="numeric"
+                placeholder="0"
+                autocomplete="off"
+              />
 
               <label for="costoManoObra">Mano de obra ($)</label>
-              <input type="number" id="costoManoObra" min="0" value="0" />
+              <input
+                type="text"
+                id="costoManoObra"
+                inputmode="numeric"
+                placeholder="0"
+                autocomplete="off"
+              />
 
               <h3>Resumen de cotización</h3>
               <p>

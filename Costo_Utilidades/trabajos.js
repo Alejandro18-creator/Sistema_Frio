@@ -174,11 +174,21 @@ function calcularSubtotal(contenedor) {
   return subtotal;
 }
 
+function convertirMonto(valor) {
+  return Number(String(valor).replace(/\D/g, "")) || 0;
+}
+
+function formatoNumeroCLP(valor) {
+  return new Intl.NumberFormat("es-CL", {
+    maximumFractionDigits: 0,
+  }).format(valor || 0);
+}
+
 function actualizarTotales() {
   const repuestos = calcularSubtotal(listaRepuestos);
   const materiales = calcularSubtotal(listaMateriales);
-  const traslado = Number(costoTraslado.value) || 0;
-  const manoObra = Number(costoManoObra.value) || 0;
+  const traslado = convertirMonto(costoTraslado.value);
+  const manoObra = convertirMonto(costoManoObra.value);
   const total = repuestos + materiales + traslado + manoObra;
 
   subtotalRepuestos.textContent = formatoPesos(repuestos);
@@ -188,11 +198,45 @@ function actualizarTotales() {
   totalCotizacion.textContent = formatoPesos(total);
 }
 
-[listaRepuestos, listaMateriales, costoTraslado, costoManoObra].forEach(
-  (elemento) => {
-    elemento.addEventListener("input", actualizarTotales);
-  },
-);
+// Actualizar cálculos de repuestos y materiales
+[listaRepuestos, listaMateriales].forEach((elemento) => {
+  elemento.addEventListener("input", actualizarTotales);
+});
+
+// Formato de pesos en tiempo real
+[costoTraslado, costoManoObra].forEach((campo) => {
+  campo.addEventListener("input", () => {
+    const posicion = campo.selectionStart ?? campo.value.length;
+
+    const digitosAntes = campo.value
+      .slice(0, posicion)
+      .replace(/\D/g, "").length;
+
+    const digitos = campo.value.replace(/\D/g, "");
+
+    if (digitos === "") {
+      campo.value = "";
+      actualizarTotales();
+      return;
+    }
+
+    campo.value = formatoPesos(Number(digitos));
+
+    let nuevaPosicion = 0;
+    let encontrados = 0;
+
+    while (nuevaPosicion < campo.value.length && encontrados < digitosAntes) {
+      if (/\d/.test(campo.value[nuevaPosicion])) {
+        encontrados++;
+      }
+      nuevaPosicion++;
+    }
+
+    campo.setSelectionRange(nuevaPosicion, nuevaPosicion);
+
+    actualizarTotales();
+  });
+});
 
 actualizarTotales();
 
@@ -644,8 +688,6 @@ if (window.location.hash.startsWith("#ver-cotizacion-")) {
       cotizacion.style.outline = "3px solid var(--azul-pucor)";
     }
   }, 100);
-} else if (window.location.hash === "#cotizaciones") {
-  btnCotizaciones.click();
 } else if (window.location.hash === "#cotizaciones") {
   btnCotizaciones.click();
 }

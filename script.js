@@ -14,7 +14,10 @@ const horariosDisponibles = document.getElementById("horariosDisponibles");
 const disponibilidad = document.getElementById("disponibilidad");
 
 let horaElegida = "";
-const horasElegidas = {};
+
+// Recuperar las horas guardadas anteriormente
+let horasElegidas =
+  JSON.parse(localStorage.getItem("horasElegidasPUCOR")) || {};
 
 const fechaSeleccionada = document.getElementById("fechaSeleccionada");
 const resumenCita = document.getElementById("resumenCita");
@@ -181,6 +184,9 @@ horariosDisponibles.addEventListener("click", (evento) => {
   }
 
   horasElegidas[fechaClave].push(horaElegida);
+
+  // Guardar fechas y horas permanentemente
+  localStorage.setItem("horasElegidasPUCOR", JSON.stringify(horasElegidas));
 
   document.querySelectorAll(".hora-boton").forEach((hora) => {
     hora.classList.toggle(
